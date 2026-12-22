@@ -68,6 +68,20 @@ flowchart LR
 - Treat tool availability as capability, not permission.
 - Stop when the rollback path is unknown.
 
+## Diagnose before changing configuration
+
+```mermaid
+flowchart LR
+  window[Record local time and lookback] --> history[Inspect recorder transitions and gaps]
+  history --> activity[Filter Activity by source and entity]
+  activity --> trace{Run or context identified?}
+  trace -->|Yes| follow[Follow trigger and branch into called scripts]
+  trace -->|No| unknown[Mark cause unknown]
+  follow --> verify[Compare intended target with observed state]
+```
+
+With ha-mcp, use `ha_get_history` for state transitions, `ha_get_logs` with source `logbook` for Activity, and `ha_get_automation_traces` for automation or script runs. With official admin tools, discover equivalent reads; otherwise use Activity and traces in the UI. Record timezone, retention, missing sources, and whether references were searchable. Distinguish observed state, evidenced cause, and hypothesis. Silence is not evidence of disuse; short trace retention, seasonal loads and switched-off bulbs all matter. Redact credentials, occupancy details and raw payloads before sharing evidence.
+
 ## Safety
 
 - Do not skip dependency scans, review gates, backup checks, or explicit approval because a tool is available.

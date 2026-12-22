@@ -1,6 +1,6 @@
 ---
 name: ha-lovelace-yaml-dashboard
-description: Design maintainable Home Assistant Lovelace YAML dashboards.
+description: Design, audit, publish, and verify Home Assistant dashboards in YAML or storage mode.
 graph:
   generalizes_to:
     - ha-marketplace-orientation
@@ -18,15 +18,20 @@ graph:
     - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/safe-refactoring.md
 ---
 
-# HA Lovelace YAML Dashboard
+# HA Lovelace Dashboards
 
 ## Guidance
+
+Read [the publication playbook](../../docs/dashboard-publication.md) for a redesign,
+direct publication, or review across dashboards. Keep the existing ownership model.
 
 - Prefer YAML dashboards for agent-managed dashboards.
 - Organize around rooms, people, modes, and exceptions.
 - Avoid exotic custom cards unless the user asks for them.
 - Start from the semantic home model, not a raw entity dump.
 - Use history/statistics only when they inform a decision or threshold.
+- Check private exports with [the offline checker](../../scripts/check_dashboards.py)
+  before and after publication. Review templates and service calls separately.
 
 ## BPMN Workflow
 
@@ -38,9 +43,14 @@ flowchart LR
   cards --> risk{Storage-mode or risky controls?}
   risk -->|Yes| review[Run review and approval gate]
   risk -->|No| draft[Draft YAML dashboard]
-  review --> draft
-  draft --> validate[Validate structure or screenshot where available]
-  validate --> report[Report widgets, rationale, and rollback]
+  review --> patch[Check authorization and preserve the original object]
+  patch --> validate[Check targets, state branches and layout]
+  draft --> validate
+  validate --> publish{Publication approved?}
+  publish -->|Yes| verify[Apply narrow change, read back and render]
+  publish -->|No| report
+  verify --> report
+  report[Report coverage, verification and rollback]
 ```
 
 ## Safety

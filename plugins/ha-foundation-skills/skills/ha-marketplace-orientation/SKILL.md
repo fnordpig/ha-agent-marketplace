@@ -16,7 +16,8 @@ graph:
     - ha-change-review
   cross_references:
     - home-assistant-best-practices
-    - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/automation-patterns.md
+    - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/triggers-and-conditions.md
+    - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/automation-actions.md
     - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/helper-selection.md
     - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/safe-refactoring.md
     - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/device-control.md
@@ -36,6 +37,8 @@ This is the map skill. It does not replace the narrower skills or the upstream `
 
 ## Hub Skills
 
+For incident analysis, start with the evidence workflow in `ha-agent-operating-model`. Route suspected duplicates to `ha-entity-refactor` and competing schedules or target exclusions to `ha-automation-author`.
+
 | Hub | Use when | Load next | Upstream grounding |
 |---|---|---|
 | Operating model | Any task spans multiple skills, MCPs, hosts, or risk classes | `ha-agent-operating-model` | `docs/teaching-home-assistant-mcp.md` |
@@ -43,7 +46,7 @@ This is the map skill. It does not replace the narrower skills or the upstream `
 | Voice grounding | Assist, Alexa, LLM prompts, exposed entities, scripts for voice, or ambiguous spoken commands | `ha-voice-assist-grounding` | `device-control.md`, `domain-docs.md`, `safe-refactoring.md` |
 | Setup and profile selection | Connecting Codex or Claude Code to Home Assistant or choosing observer/builder/deployer/full | `ha-mcp-setup` | `docs/mcp-inventory.md` |
 | Live context and simple control | Reading exposed state or using Assist-oriented controls | `ha-official-mcp-context` | `device-control.md`, `domain-docs.md` |
-| Config authoring through MCP | Creating or editing automations, helpers, scripts, dashboards, registry metadata, or config checks through `ha-mcp` | `ha-mcp-config-author`, then `ha-mcp-tool-policy` | `automation-patterns.md`, `helper-selection.md`, `template-guidelines.md`, `device-control.md` |
+| Config authoring through MCP | Creating or editing automations, helpers, scripts, dashboards, registry metadata, or config checks through `ha-mcp` | `ha-mcp-config-author`, then `ha-mcp-tool-policy` | `triggers-and-conditions.md`, `automation-actions.md`, `helper-selection.md`, `template-guidelines.md`, `device-control.md` |
 | Repo-first refactor | Working in a Git/YAML Home Assistant config repo | `ha-repo-refactor`, then `ha-dependency-graph` and `ha-yaml-boundaries` | `safe-refactoring.md`, `yaml-only-integrations.md` |
 | Dashboard design | Designing Lovelace, mobile, or wall-panel dashboards | `ha-lovelace-yaml-dashboard`, `ha-mobile-dashboard`, or `ha-wall-panel-dashboard` | `dashboard-guide.md`, `dashboard-cards.md` |
 | Live deployment | Deploying approved changes or using a Vibecode-style deployer | `ha-vibecode-deploy`, then `ha-live-deploy-safety` | `safe-refactoring.md`, `yaml-only-integrations.md` |
@@ -55,7 +58,7 @@ This is the map skill. It does not replace the narrower skills or the upstream `
 
 | Upstream node | Use when |
 |---|---|
-| `automation-patterns.md` | Native triggers, conditions, waits, automation modes, trigger IDs, disabling automations, removed person/device triggers. |
+| `triggers-and-conditions.md`, `automation-actions.md` | Native triggers, conditions, waits, automation modes, trigger IDs, disabling automations, removed person/device triggers. |
 | `helper-selection.md` | Choosing min/max, statistics, derivative, threshold, utility_meter, history_stats, integration, input helpers, counters, timers, schedules, groups. |
 | `safe-refactoring.md` | Entity renames, helper replacements, trigger restructuring, dashboard consumers, config-entry groups, config-entry blind spots, storage-mode dashboard references. |
 | `device-control.md` | Entity ID vs device ID, service call `target`, Zigbee ZHA/Z2M button patterns, lights, climate, covers, media players, notifications, vacuums. |

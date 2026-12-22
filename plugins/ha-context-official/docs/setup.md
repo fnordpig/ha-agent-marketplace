@@ -1,6 +1,6 @@
 # Official Home Assistant MCP Setup
 
-Use the Home Assistant MCP Server integration for the lowest-risk live profile.
+Before connecting an observer, select only Device control in the official server settings and authenticate as a non-administrator. The server can otherwise offer all configured sets. Verify the advertised tools after connecting.
 
 Current HA docs describe a Streamable HTTP endpoint at:
 

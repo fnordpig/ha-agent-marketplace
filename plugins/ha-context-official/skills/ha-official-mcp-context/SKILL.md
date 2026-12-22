@@ -18,6 +18,10 @@ graph:
 
 # Official Home Assistant MCP Context
 
+## Discover the boundary
+
+Inspect the authenticated tool list before choosing this route. For a household agent, select Device control only; even an exposed script can have security-sensitive effects. On 2026.12+ the separate Home Assistant administrator set can inspect history and manage integrations and devices outside voice exposure. Compare the particular operation against ha-mcp; do not substitute action execution for a missing config editor.
+
 ## Good For
 
 - Reading exposed state and context.

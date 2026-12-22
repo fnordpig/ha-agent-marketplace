@@ -97,7 +97,7 @@ Teach the material in nine stages. Each stage has a vocabulary target, tool targ
 | 1. Boundaries | Understand what each MCP can and cannot do | `ha-marketplace-orientation`, `ha-agent-operating-model`, `docs/mcp-inventory.md` | Explain official MCP vs `ha-mcp` vs deployer | Learner chooses the right profile without enabling Full Power by default. |
 | 2. Read-only discovery | Inspect a home without changing it | Official MCP, `ha-mcp` read tools, history/search/state tools | Find areas, devices, exposed entities, and recent activity | Learner can produce an evidence table without writes. |
 | 3. Semantic home model | Normalize floors, areas, labels, aliases, and exposures | `ha-semantic-home-model`, `ha-entity-refactor`, `ha-dependency-graph`, `safe-refactoring.md` | Audit ambiguous areas and voice-exposed entities | Learner distinguishes rename, area move, hide, alias, and delete. |
-| 4. Helpers and automations | Author maintainable behavior | `ha-automation-author`, `ha-helper-selection`, `automation-patterns.md` | Build a motion-light or mode automation with a helper | Learner selects automation mode and helper type deliberately. |
+| 4. Helpers and automations | Author maintainable behavior | `ha-automation-author`, `ha-helper-selection`, `triggers-and-conditions.md`, `automation-actions.md` | Build a motion-light or mode automation with a helper | Learner selects automation mode and helper type deliberately. |
 | 5. Voice grounding | Make Assist/voice reliable | `ha-voice-assist-grounding`, `device-control.md`, `ha-mcp-config-author`, Assist exposure/pipeline tools | Expose a script and hide confusing sensor/device entities | Learner can explain why voice sees fewer entities than HA. |
 | 6. Dashboards | Build task-centered interfaces | `ha-lovelace-yaml-dashboard`, `dashboard-guide.md` | Redesign a room or system dashboard from actual device semantics | Learner groups by workflow, mode, exception, and trend. |
 | 7. Safe refactoring | Change names and structure without drift | `ha-repo-refactor`, `ha-dependency-graph`, `safe-refactoring.md` | Rename/consolidate a redundant group after consumer scan | Learner checks YAML, dashboards, config entries, registries, and docs. |
@@ -247,7 +247,7 @@ Use official Home Assistant MCP when the lesson is about exposed context and Ass
 - "What is the current state of an exposed entity?"
 - "Can I control this explicitly exposed device?"
 
-Teach its limitation clearly: it is not the configuration-authoring layer.
+Teach the restricted Device control profile here. For administrative work, enumerate the official Home Assistant tool set and ha-mcp separately; choose a supported operation with suitable validation and rollback. Do not elevate a household voice agent.
 
 ### ha-mcp
 

@@ -25,6 +25,8 @@ Use this skill when the user wants to connect **Codex or Claude Code** to Home A
 5. Use `HOMEASSISTANT_TOKEN` as the bearer token environment variable unless the user requests another variable.
 6. Tell the user to restart the host and confirm with `/mcp` (Codex: `/mcp verbose`).
 
+Before declaring observer setup complete, verify the HA-side tool-set selection and non-admin identity. If management tools are advertised, stop and narrow access.
+
 ## Operating Rules
 
 - Configure only the official context/control MCP from this skill.

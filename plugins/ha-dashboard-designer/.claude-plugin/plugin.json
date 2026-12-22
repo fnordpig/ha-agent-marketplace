@@ -1,7 +1,7 @@
 {
   "name": "ha-dashboard-designer",
-  "version": "0.1.3",
-  "description": "Lovelace and YAML dashboard design skills for Home Assistant.",
+  "version": "0.1.4",
+  "description": "Design, audit and verify Home Assistant dashboards in YAML or storage mode.",
   "author": {"name": "fnordpig"},
   "license": "MIT",
   "keywords": ["home-assistant", "dashboard", "lovelace"]

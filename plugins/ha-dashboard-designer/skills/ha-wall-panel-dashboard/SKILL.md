@@ -23,6 +23,10 @@ graph:
 - Put critical alerts above routine controls.
 - Use glanceable status, not dense maintenance data.
 - Use scripts/scenes for mode changes instead of clusters of raw toggles.
+- Follow the [publication playbook](../../docs/dashboard-publication.md). Check the
+  actual viewing distance, dark theme, and portrait and landscape crops.
+- Reserve imagery for a meaningful place, routine, or effect. Keep status explicit
+  when art is missing and when telemetry is unknown.
 
 ## Safety
 

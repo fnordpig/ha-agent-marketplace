@@ -22,7 +22,12 @@ graph:
 - Keep common actions reachable without raw entity dumps.
 - Put high-frequency controls first and diagnostics behind navigation.
 - Prefer scripts/scenes for multi-step mobile actions.
+- Use the [publication playbook](../../docs/dashboard-publication.md). Render the
+  narrowest phone and verify the longest option, active, offline, and blocked states.
+- Keep a repeated task within one tap of the first screen. Move infrequent options
+  to a linked subview. Keep the physical power path usable when bulbs disappear.
 
 ## Safety
 
-- Do not add high-risk service buttons without confirmation flows or clear labels.
+- Require an explicit confirmation or the native guarded dialog for high-risk actions.
+  Labels and visibility conditions do not replace authorization.

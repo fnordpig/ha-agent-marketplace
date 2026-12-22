@@ -74,6 +74,8 @@ The MCP templates reference placeholders only — set the real values in your lo
 
 The official Home Assistant MCP Server (`ha-context-official`) is reached at `https://<host>/api/mcp` and authenticates via OAuth in Claude Code — it does not use these tokens. See `docs/install-claude-code.md`.
 
+For observer setup, restrict the official server to Device control and use a non-admin identity. HA 2026.12 also offers administrative tools on the same endpoint. See [MCP inventory](docs/mcp-inventory.md#choose-per-operation) before selecting a client profile.
+
 ## Safety
 
 Treat live deploy tools, registry changes, `.storage`, `secrets.yaml`, UI-managed `automations.yaml`, restarts, removals, and file deletion as sensitive. Live deployment requires backup, validation, a diff summary, rollback notes, and explicit approval.

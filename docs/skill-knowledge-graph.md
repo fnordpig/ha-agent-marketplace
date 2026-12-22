@@ -33,7 +33,7 @@ ha-marketplace-orientation
 │   ├── ha-mcp-tool-policy
 │   ├── ha-voice-assist-grounding
 │   ├── ha-automation-author
-│   │   └── upstream: automation-patterns.md, device-control.md, examples.yaml
+│   │   └── upstream: triggers-and-conditions.md, automation-actions.md, device-control.md, examples.yaml
 │   ├── ha-helper-selection
 │   │   └── upstream: helper-selection.md
 │   ├── ha-template-safety
@@ -66,17 +66,17 @@ ha-marketplace-orientation
 
 | Upstream node | Generalizes to | Specializes into | Cross references |
 |---|---|---|---|
-| `home-assistant-best-practices` | `ha-marketplace-orientation` | `automation-patterns.md`, `helper-selection.md`, `safe-refactoring.md`, `device-control.md`, `template-guidelines.md`, `dashboard-guide.md`, `dashboard-cards.md`, `yaml-only-integrations.md`, `domain-docs.md`, `examples.yaml` | All local authoring, dashboard, refactor, and review skills |
-| `automation-patterns.md` | `home-assistant-best-practices`, `ha-automation-author`, `ha-mcp-config-author` | native conditions, trigger types, waits, modes, repeats, trigger IDs, disabling automations | `device-control.md`, `template-guidelines.md`, `safe-refactoring.md` |
+| `home-assistant-best-practices` | `ha-marketplace-orientation` | `triggers-and-conditions.md`, `automation-actions.md`, `helper-selection.md`, `safe-refactoring.md`, `device-control.md`, `template-guidelines.md`, `dashboard-guide.md`, `dashboard-cards.md`, `yaml-only-integrations.md`, `domain-docs.md`, `examples.yaml` | All local authoring, dashboard, refactor, and review skills |
+| `triggers-and-conditions.md`, `automation-actions.md` | `home-assistant-best-practices`, `ha-automation-author`, `ha-mcp-config-author` | native conditions, trigger types, waits, modes, repeats, trigger IDs, disabling automations | `device-control.md`, `template-guidelines.md`, `safe-refactoring.md` |
 | `helper-selection.md` | `home-assistant-best-practices`, `ha-helper-selection`, `ha-mcp-config-author` | numeric aggregation, rate/change, utility meters, state storage, counters/timers, schedules, groups | `template-guidelines.md`, `safe-refactoring.md`, `dashboard-guide.md` |
 | `safe-refactoring.md` | `home-assistant-best-practices`, `ha-entity-refactor`, `ha-repo-refactor`, `ha-change-review` | entity renames, helper replacements, trigger restructuring, config-entry groups, config-entry data, storage dashboards | `dashboard-guide.md`, `yaml-only-integrations.md`, `ha-dependency-graph` |
-| `device-control.md` | `home-assistant-best-practices`, `ha-automation-author`, `ha-official-mcp-context` | entity vs device IDs, service targets, ZHA/Z2M remotes, lights, climate, covers, media, notifications, vacuums | `automation-patterns.md`, `domain-docs.md` |
-| `template-guidelines.md` | `home-assistant-best-practices`, `ha-template-safety` | appropriate template uses, native alternatives, template sensors, automation templates, error handling, performance | `helper-selection.md`, `automation-patterns.md` |
+| `device-control.md` | `home-assistant-best-practices`, `ha-automation-author`, `ha-official-mcp-context` | entity vs device IDs, service targets, ZHA/Z2M remotes, lights, climate, covers, media, notifications, vacuums | `triggers-and-conditions.md`, `automation-actions.md`, `domain-docs.md` |
+| `template-guidelines.md` | `home-assistant-best-practices`, `ha-template-safety` | appropriate template uses, native alternatives, template sensors, automation templates, error handling, performance | `helper-selection.md`, `triggers-and-conditions.md`, `automation-actions.md` |
 | `dashboard-guide.md` | `home-assistant-best-practices`, `ha-lovelace-yaml-dashboard` | structure, views, sections, cards, features, actions, custom cards, HACS, visual iteration | `dashboard-cards.md`, `safe-refactoring.md`, `ha-yaml-boundaries` |
 | `dashboard-cards.md` | `home-assistant-best-practices`, `ha-lovelace-yaml-dashboard` | card-type lookup and card docs routing | `dashboard-guide.md`, `domain-docs.md` |
 | `yaml-only-integrations.md` | `home-assistant-best-practices`, `ha-yaml-boundaries`, `ha-repo-refactor` | YAML-only integration types, reload vs restart expectations | `template-guidelines.md`, `ha-live-deploy-safety` |
 | `domain-docs.md` | `home-assistant-best-practices` | official domain/integration docs lookup | `device-control.md`, `dashboard-cards.md` |
-| `examples.yaml` | `home-assistant-best-practices` | compound examples | `automation-patterns.md`, `device-control.md`, `helper-selection.md` |
+| `examples.yaml` | `home-assistant-best-practices` | compound examples | `triggers-and-conditions.md`, `automation-actions.md`, `device-control.md`, `helper-selection.md` |
 
 ## Semantic Hubs
 
@@ -101,13 +101,13 @@ ha-marketplace-orientation
 | `ha-agent-operating-model` | `docs/teaching-home-assistant-mcp.md`, `docs/mcp-inventory.md`, `docs/security-model.md` | Use for any task that spans multiple MCPs, hosts, or risk classes. |
 | `ha-semantic-home-model` | `safe-refactoring.md`, `helper-selection.md`, `device-control.md` | Use before voice, dashboard, refactor, naming, labels, or exposure work. |
 | `ha-voice-assist-grounding` | `device-control.md`, `domain-docs.md`, `safe-refactoring.md` | Use before changing Assist/Alexa/LLM exposure, prompts, scripts, or pipelines. |
-| `ha-automation-author` | `automation-patterns.md`, `device-control.md`, `examples.yaml` | Use before writing triggers/actions/modes. |
+| `ha-automation-author` | `triggers-and-conditions.md`, `automation-actions.md`, `device-control.md`, `examples.yaml` | Use before writing triggers/actions/modes. |
 | `ha-helper-selection` | `helper-selection.md` | Use before choosing templates or new helpers. |
 | `ha-template-safety` | `template-guidelines.md`, `helper-selection.md` | Use to justify templates only after native/helper alternatives. |
 | `ha-entity-refactor` | `safe-refactoring.md` | Use before rename/delete/reference migration. |
-| `ha-mcp-config-author` | `automation-patterns.md`, `helper-selection.md`, `safe-refactoring.md`, `dashboard-guide.md` | Live config authoring hub; classify tools first. |
+| `ha-mcp-config-author` | `triggers-and-conditions.md`, `automation-actions.md`, `helper-selection.md`, `safe-refactoring.md`, `dashboard-guide.md` | Live config authoring hub; classify tools first. |
 | `ha-mcp-tool-policy` | `safe-refactoring.md` | Risk classification is a gate, not approval. |
-| `ha-official-mcp-context` | `device-control.md`, `domain-docs.md` | Good for exposed context/control; not config authoring. |
+| `ha-official-mcp-context` | `device-control.md`, `domain-docs.md` | Discover granted tool sets; distinguish exposed device control from administrator configuration. |
 | `ha-repo-refactor` | `safe-refactoring.md`, `yaml-only-integrations.md` | Repo work needs dependency scans and correct YAML boundaries. |
 | `ha-yaml-boundaries` | `yaml-only-integrations.md`, `safe-refactoring.md` | Distinguish YAML-only config from UI/config-entry state. |
 | `ha-dependency-graph` | `safe-refactoring.md` | Local scanner supports upstream consumer-search workflow. |

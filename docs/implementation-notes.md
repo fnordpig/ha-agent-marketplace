@@ -44,7 +44,7 @@ MCP servers remain opt-in templates under `docs/templates/` for both hosts; no p
 
 ## Upstream Conflicts Or Limits
 
-The official Home Assistant MCP Server is context/control oriented through the Assist API and exposed entities. It is not a full configuration authoring layer.
+The original observer design predates HA 2026.12. The official server now also offers an administrator-only management tool set. Treat the connected account and selected tool sets, not the endpoint name, as the capability boundary.
 
 The official Home Assistant MCP Client integration currently focuses on tools from external MCP servers; prompts, resources, sampling, and notifications may not be available depending on Home Assistant version.
 

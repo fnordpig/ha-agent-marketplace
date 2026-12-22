@@ -4,7 +4,7 @@
 
 Plugins: `ha-foundation-skills`, optional `home-assistant-skills`, `ha-context-official`.
 
-Use for reading exposed state/context and understanding a Home Assistant instance through the official MCP boundary.
+Explicitly select Device control only and use a non-admin identity. Even then the connection can actuate exposed devices; for an observation task, issue reads only. The setup script does not restrict server-side permissions.
 
 ## Builder
 

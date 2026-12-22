@@ -28,9 +28,11 @@ graph:
 ## Operating Rules
 
 - Prefer hide or alias when the target is uncertain.
-- Rename all relevant device siblings together when identity changes.
+- Compare integration, config entry, registry unique ID, linked or parent devices, physical endpoint and effective area. Separate integration records for one appliance can be intentional since HA 2026.8. A tracker and an actuator answer different questions. Do not bulk-rename siblings or merge by name or connection alone.
 - Re-scan old and new identifiers after the change.
 
 ## Safety
+
+- For each candidate record the requested interval, first actual observation, last positive signal, counterevidence, integration owner, consumers and disposition. No rows means coverage or use is unknown, not that the device is dead.
 
 - Do not rename or delete an entity without dependency scan results and explicit approval.

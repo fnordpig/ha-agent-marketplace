@@ -13,7 +13,8 @@ graph:
     - ha-helper-selection
     - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/template-guidelines.md
     - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/helper-selection.md
-    - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/automation-patterns.md
+    - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/triggers-and-conditions.md
+    - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/automation-actions.md
 ---
 
 # Home Assistant Template Safety

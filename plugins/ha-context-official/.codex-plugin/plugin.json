@@ -1,6 +1,6 @@
 {
   "name": "ha-context-official",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Official Home Assistant MCP context and exposed-entity control profile.",
   "author": {"name": "fnordpig"},
   "license": "MIT",
@@ -8,7 +8,7 @@
   "skills": "./skills",
   "interface": {
     "displayName": "HA Official Context MCP",
-    "shortDescription": "Low-risk official Home Assistant MCP profile.",
+    "shortDescription": "Inspect and restrict official MCP tool sets.",
     "longDescription": "Templates and skills for the official Home Assistant MCP Server integration at /api/mcp.",
     "developerName": "fnordpig",
     "category": "Developer Tools",

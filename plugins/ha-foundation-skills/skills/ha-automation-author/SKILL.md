@@ -14,7 +14,8 @@ graph:
     - home-assistant-best-practices
     - ha-yaml-boundaries
     - ha-review-checklist
-    - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/automation-patterns.md
+    - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/triggers-and-conditions.md
+    - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/automation-actions.md
     - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/device-control.md
     - plugins/homeassistant-ai-skills/skills/home-assistant-best-practices/references/examples.yaml
 ---
@@ -34,7 +35,16 @@ Use when creating or reviewing automations.
 - Use `entity_id` or area targets for durable automations; use `device_id` only when the upstream device trigger pattern requires it.
 - Represent reusable human intents as scripts or scenes before wiring them to voice or dashboards.
 
+## Modernize by behavior, not by syntax
+
+- Use purpose-specific triggers when supported. In the editor use Triggered by to branch; preserve existing YAML trigger IDs used by conditions.
+- Before adopting native target exclusions, compare the old and proposed resolved entity sets. Preview included, excluded, newly added and missing targets. Intersect eligibility with the intended domain or role; excluding a room does not make every switch a light.
+- Specify who owns each target when a schedule, scene, whole-home routine and manual override disagree. Inspect both on and off paths, called scripts, parent/group actions and per-outlet actions. Test boundary times, restart, reconnection and manual override behavior without replaying physical actions.
+- Verify the reported device state after a service call; a completed trace establishes execution, not physical success.
+
 ## Safety
+
+- Expand group members, devices and child outlets, and enumerate entities with no area. A parent relay can defeat an excluded outlet; an exempt bulb can lose power through its wall switch. Do not test shutdown, locks or security branches by invoking the whole routine.
 
 - Do not directly edit UI-managed `automations.yaml` unless the user accepts that workflow.
 - Do not deploy without backup, validation, diff summary, and rollback notes.

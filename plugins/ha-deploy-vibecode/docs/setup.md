@@ -2,7 +2,7 @@
 
 This plugin references Coolver HA Vibecode Agent and `@coolver/home-assistant-mcp`.
 
-Current upstream versions inspected from `reference/` are HA Vibecode Agent `2.10.47` and MCP bridge `3.2.31`. The agent supports two HA-side deployment modes:
+Current upstream versions inspected from `reference/` are HA Vibecode Agent `2.10.51` and MCP bridge `3.2.32`. The agent supports two HA-side deployment modes:
 
 - Home Assistant Supervisor add-on for HAOS/Supervised installs.
 - Standalone Docker for Home Assistant Container, Proxmox, NAS, or other non-Supervisor installs.

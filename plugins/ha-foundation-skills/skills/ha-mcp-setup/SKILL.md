@@ -21,7 +21,7 @@ Use this skill when the user wants to configure one or more Home Assistant MCP s
 
 ## Profiles
 
-- `observer`: official HA MCP only, low-risk context/control.
+- `observer`: official HA MCP only. Select Device control explicitly on HA, use non-admin credentials, and verify advertised grants. Client setup alone cannot enforce this.
 - `builder`: official HA MCP plus `homeassistant-ai/ha-mcp` via `uvx`.
 - `deployer`: Vibecode deployer only, high privilege.
 - `full`: observer and builder by default; deployer only with `--include-deployer`.
